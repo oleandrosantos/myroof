@@ -1,50 +1,54 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 -> 1.0.0
+- Modified principles:
+  - [PRINCIPLE_1_NAME] -> I. Modular "ERP for the Home" Design
+  - [PRINCIPLE_2_NAME] -> II. Single Source of Truth
+  - [PRINCIPLE_3_NAME] -> III. Progressive Disclosure
+  - [PRINCIPLE_4_NAME] -> IV. Idiomatic & Robust Tech Stack
+  - [PRINCIPLE_5_NAME] -> V. Bilingual Domain Strategy
+- Added sections:
+  - Technical & Architectural Standards
+  - Development & Delivery Workflow
+- Removed sections: None
+- Templates requiring updates: 
+  - .specify/templates/plan-template.md (✅ checked)
+  - .specify/templates/spec-template.md (✅ checked)
+  - .specify/templates/tasks-template.md (✅ checked)
+- Follow-up TODOs: None
+-->
+# MyRoof Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modular "ERP for the Home" Design
+The platform must be strictly modular, dividing concerns logically (e.g., Finance, Construction, Modules for Documents, Furniture, Maintenance) so users only see the data they need at a given time. All features must map back to tracking the home's lifecycle.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Single Source of Truth
+All financial, documentary, and operational data for the property must be centralized. Implementations must avoid fragmented state and ensure that the dashboard correctly aggregates metrics (like Total Invested, Outstanding Balance) from all modules without discrepancies.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Progressive Disclosure
+Provide a high-level MVP dashboard first. Complex tracking (e.g., Superlógica integrations, Open Finance) should be built as progressive enhancements (Premium Features) over a solid, functional baseline.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Idiomatic & Robust Tech Stack
+Strictly adhere to Nuxt 4 (Vue 3), TypeScript, Pinia, TailwindCSS, and Shadcn Vue on the frontend. Use PostgreSQL for the database. Maintain strict type safety across all components and state management.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Bilingual Domain Strategy
+Code implementations (variables, functions, API boundaries) MUST use English conventions for standard development, while user-facing UI, content, and specific domain terms (e.g., FGTS, INCC, IPTU) must be presented in Portuguese as per the project specification.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical & Architectural Standards
+- **Tech Stack**: Nuxt 4 (Vue 3), TypeScript, Pinia, TailwindCSS, Shadcn Vue, PostgreSQL.
+- **Infrastructure**: Docker containers managed and deployed via Coolify.
+- **Code Language**: Business logic, variables, and models MUST use English. User interface (UI text) MUST be in Portuguese (pt-BR).
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development & Delivery Workflow
+- Development focuses first on the MVP, starting with the core Dashboard and Property/Finance modules.
+- New features should follow the lifecycle: Specification -> Planning -> Implementation -> Validation.
+- The project will expand incrementally towards Premium integrations (Open Finance, Superlógica).
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- This Constitution serves as the ultimate source of truth for architectural and product decisions.
+- Any change to the core tech stack or project scope MUST be reflected in an amendment to this document.
+- Follow `myroof.md` as the definitive functional specification.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-06-13 | **Last Amended**: 2026-06-13
