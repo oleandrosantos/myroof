@@ -1,0 +1,39 @@
+{
+  "name": "myroof",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/eslint": "^1.16.0",
+    "@nuxt/icon": "^2.2.3",
+    "@nuxt/scripts": "^1.2.1",
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "@pinia/nuxt": "^0.11.3",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "@unhead/vue": "^3.1.4",
+    "decimal.js": "^10.6.0",
+    "eslint": "^10.5.0",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "^4.4.8",
+    "pg": "^8.21.0",
+    "pinia": "^3.0.4",
+    "shadcn-nuxt": "^2.7.4",
+    "vue": "^3.5.35",
+    "vue-router": "^5.1.0"
+  },
+  "devDependencies": {
+    "@nuxt/test-utils": "^4.0.3",
+    "@playwright/test": "^1.60.0",
+    "@types/pg": "^8.20.0",
+    "@vue/test-utils": "^2.4.11",
+    "prisma": "^7.8.0",
+    "vitest": "^4.1.8"
+  }
+}
