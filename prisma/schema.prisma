@@ -1,0 +1,82 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  createdAt    DateTime  @default(now())
+  property     Property?
+}
+
+model Property {
+  id           String    @id @default(uuid())
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id])
+  name         String
+  address      String?
+  totalValue   Decimal
+  downPayment  Decimal
+  fgtsValue    Decimal?
+  subsidyValue Decimal?
+  createdAt    DateTime  @default(now())
+
+  installments ConstructorInstallment[]
+  financing    FinancingContract?
+}
+
+enum InstallmentStatus {
+  PENDING
+  PAID
+}
+
+enum CorrectionIndex {
+  INCC
+  NONE
+}
+
+enum AmortizationSystem {
+  SAC
+  PRICE
+}
+
+model ConstructorInstallment {
+  id              String            @id @default(uuid())
+  propertyId      String
+  property        Property          @relation(fields: [propertyId], references: [id])
+  originalValue   Decimal
+  dueDate         DateTime
+  paymentDate     DateTime?
+  status          InstallmentStatus @default(PENDING)
+  correctionIndex CorrectionIndex   @default(NONE)
+  createdAt       DateTime          @default(now())
+}
+
+model FinancingContract {
+  id                 String             @id @default(uuid())
+  propertyId         String             @unique
+  property           Property           @relation(fields: [propertyId], references: [id])
+  bankName           String
+  amortizationSystem AmortizationSystem
+  termInMonths       Int
+  interestRateAnnual Decimal
+  financedAmount     Decimal
+  createdAt          DateTime           @default(now())
+}
+
+model InccRate {
+  id             String   @id @default(uuid())
+  referenceMonth DateTime @unique
+  ratePercentage Decimal
+  updatedAt      DateTime @updatedAt
+}
+
+
